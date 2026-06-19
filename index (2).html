@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickShow | Book Movie Tickets Online</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader" class="loader">
+    <div class="loader-reel">
+      <div class="reel-circle"></div>
+      <div class="reel-circle"></div>
+    </div>
+    <p>QUICKSHOW</p>
+  </div>
+
+  <!-- ============ TOAST CONTAINER ============ -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">Quick<span>Show</span></div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#events">Events</a>
+        <a href="#sports">Sports</a>
+        <a href="#offers">Offers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search movies...">
+          <button id="searchBtn">🔍</button>
+        </div>
+        <button class="login-btn" id="loginBtn">Login</button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Live search results dropdown -->
+    <div id="searchResults" class="search-results"></div>
+  </header>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">🔥 Trending Now</span>
+      <h1 id="heroTitle">Avengers: Endgame</h1>
+      <p id="heroDesc">The Avengers assemble once more to undo Thanos's snap and save half of all life in the universe.</p>
+      <div class="hero-meta" id="heroMeta">
+        <span>⭐ 9.0</span><span>3h 1m</span><span>Action / Sci-Fi</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="heroBookBtn">🎬 Book Now</button>
+        <button class="btn btn-outline" id="heroTrailerBtn">▶ Watch Trailer</button>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- ============ NOW SHOWING ============ -->
+  <section class="section" id="movies">
+    <div class="section-header">
+      <h2>Now Showing</h2>
+      <p>Book your tickets for the latest blockbusters</p>
+    </div>
+    <div class="movie-grid" id="nowShowingGrid"></div>
+  </section>
+
+  <!-- ============ COMING SOON ============ -->
+  <section class="section section-alt" id="comingsoon">
+    <div class="section-header">
+      <h2>Coming Soon</h2>
+      <p>Set a reminder so you never miss the premiere</p>
+    </div>
+    <div class="movie-grid" id="comingSoonGrid"></div>
+  </section>
+
+  <!-- ============ OFFERS ============ -->
+  <section class="section" id="offers">
+    <div class="section-header">
+      <h2>Offers For You</h2>
+      <p>Grab the best deals before they expire</p>
+    </div>
+    <div class="offers-grid" id="offersGrid"></div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section section-alt" id="reviews">
+    <div class="section-header">
+      <h2>What Our Audience Says</h2>
+      <p>Real reviews from real moviegoers</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo">Quick<span>Show</span></div>
+        <p>India's premium destination for movie tickets, live events, and sports — all in one seamless cinematic experience.</p>
+        <div class="social-links">
+          <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📍 Chennai, Tamil Nadu, India</p>
+        <p>📧 support@quickshow.com</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 QuickShow. All rights reserved. Built for portfolio demonstration.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MOVIE DETAILS MODAL ============ -->
+  <div class="modal-overlay" id="movieModal">
+    <div class="modal modal-movie">
+      <button class="modal-close" data-close="movieModal">✕</button>
+      <div class="modal-movie-body" id="movieModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ SEAT BOOKING MODAL ============ -->
+  <div class="modal-overlay" id="seatModal">
+    <div class="modal modal-seats">
+      <button class="modal-close" data-close="seatModal">✕</button>
+      <div class="seat-modal-body">
+        <h2 id="seatMovieTitle">Select Your Seats</h2>
+        <div class="show-selectors">
+          <div class="selector-group">
+            <label>Theatre</label>
+            <select id="theatreSelect">
+              <option>PVR Cinemas - Phoenix Mall</option>
+              <option>INOX - Express Avenue</option>
+              <option>AGS Cinemas - Villivakkam</option>
+            </select>
+          </div>
+          <div class="selector-group">
+            <label>Date</label>
+            <select id="dateSelect">
+              <option>19 Jun 2026</option>
+              <option>20 Jun 2026</option>
+              <option>21 Jun 2026</option>
+            </select>
+          </div>
+          <div class="selector-group">
+            <label>Time</label>
+            <select id="timeSelect">
+              <option>10:30 AM</option>
+              <option>02:15 PM</option>
+              <option>06:45 PM</option>
+              <option>09:50 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="screen-wrap">
+          <div class="screen-curve"></div>
+          <p class="screen-label">SCREEN THIS WAY</p>
+        </div>
+
+        <div class="seat-map" id="seatMap"></div>
+
+        <div class="seat-legend">
+          <span><i class="dot available"></i> Available</span>
+          <span><i class="dot selected"></i> Selected</span>
+          <span><i class="dot occupied"></i> Occupied</span>
+          <span><i class="dot premium"></i> Premium ₹350</span>
+          <span><i class="dot vip"></i> VIP ₹550</span>
+        </div>
+
+        <div class="seat-footer">
+          <div class="seat-summary">
+            <p>Selected: <span id="selectedSeatsText">None</span></p>
+            <p>Total: <span id="totalPriceText">₹0</span></p>
+          </div>
+          <button class="btn btn-primary" id="proceedToSummaryBtn">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TICKET SUMMARY MODAL ============ -->
+  <div class="modal-overlay" id="summaryModal">
+    <div class="modal modal-summary">
+      <button class="modal-close" data-close="summaryModal">✕</button>
+      <h2>Booking Summary</h2>
+      <div class="summary-card" id="summaryCardBody"></div>
+      <button class="btn btn-primary btn-full" id="proceedToPaymentBtn">Proceed to Payment</button>
+    </div>
+  </div>
+
+  <!-- ============ PAYMENT MODAL ============ -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal modal-payment">
+      <button class="modal-close" data-close="paymentModal">✕</button>
+      <h2>Choose Payment Method</h2>
+      <div class="payment-methods" id="paymentMethods">
+        <label class="payment-option"><input type="radio" name="pay" value="upi" checked><span>📱 UPI</span></label>
+        <label class="payment-option"><input type="radio" name="pay" value="credit"><span>💳 Credit Card</span></label>
+        <label class="payment-option"><input type="radio" name="pay" value="debit"><span>💳 Debit Card</span></label>
+        <label class="payment-option"><input type="radio" name="pay" value="netbanking"><span>🏦 Net Banking</span></label>
+        <label class="payment-option"><input type="radio" name="pay" value="wallet"><span>👛 Wallet</span></label>
+      </div>
+
+      <div class="payment-form" id="paymentForm"></div>
+
+      <div class="payment-total">
+        <span>Amount Payable</span>
+        <span id="paymentAmount">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="payNowBtn">🔒 Pay Now</button>
+    </div>
+  </div>
+
+  <!-- ============ LOGIN MODAL ============ -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal modal-login">
+      <button class="modal-close" data-close="loginModal">✕</button>
+      <h2>Login to QuickShow</h2>
+      <form id="loginForm">
+        <label>Mobile Number</label>
+        <input type="tel" id="loginPhone" placeholder="Enter 10-digit number" maxlength="10" required>
+        <span class="error-text" id="phoneError"></span>
+        <button type="submit" class="btn btn-primary btn-full">Send OTP</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ BOOKING CONFIRMATION MODAL ============ -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal-confirm">
+      <div class="confirm-tick">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Your tickets have been booked successfully.</p>
+      <p class="confirm-id" id="confirmBookingId"></p>
+      <button class="btn btn-primary" id="closeConfirmBtn">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
